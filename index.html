@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasi Designer Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --magenta: #C2185B;
+    --magenta-light: #FCE4EC;
+    --magenta-dark: #880E4F;
+    --gold: #F9A825;
+    --gold-light: #FFF8E1;
+    --teal: #00796B;
+    --teal-light: #E0F2F1;
+    --purple: #6A1B9A;
+    --purple-light: #F3E5F5;
+    --orange: #E65100;
+    --orange-light: #FBE9E7;
+    --bg: #FFFBF6;
+    --text-dark: #1A1A2E;
+    --text-mid: #4A4A6A;
+    --text-light: #888;
+    --white: #ffffff;
+    --border: #F0E0EA;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #880E4F 0%, #C2185B 40%, #AD1457 70%, #6A1B9A 100%);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(249,168,37,0.15);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(249,168,37,0.25);
+    color: #FFD54F;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(249,168,37,0.4);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: #FFD54F; font-style: italic; }
+  .hero p { color: rgba(255,255,255,0.8); font-size: 0.95rem; font-weight: 300; letter-spacing: 0.5px; }
+  .hero-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 1.2rem auto; }
+  .hero-divider span { width: 40px; height: 1px; background: rgba(255,255,255,0.35); display: block; }
+  .hero-divider i { color: #FFD54F; font-size: 14px; }
+
+  .nav-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 1.4rem 1rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--text-mid);
+    background: #F5F5F5;
+  }
+  .pill:hover, .pill.active { background: var(--magenta); color: #fff; border-color: var(--magenta); }
+
+  .section { padding: 2.5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 2rem; }
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 0.7rem;
+  }
+  .tag-magenta { background: var(--magenta-light); color: var(--magenta-dark); }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 0.4rem; }
+  .section-header p { color: var(--text-mid); font-size: 0.88rem; font-weight: 300; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(194,24,91,0.12); }
+  .card-image {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-image .pattern {
+    position: absolute; inset: 0;
+    opacity: 0.12;
+    background-image: repeating-linear-gradient(45deg, currentColor 0, currentColor 1px, transparent 0, transparent 50%);
+    background-size: 10px 10px;
+  }
+  .bg-magenta-soft { background: var(--magenta-light); color: var(--magenta); }
+  .bg-teal-soft { background: var(--teal-light); color: var(--teal); }
+  .bg-purple-soft { background: var(--purple-light); color: var(--purple); }
+  .bg-gold-soft { background: var(--gold-light); color: var(--gold); }
+  .bg-orange-soft { background: var(--orange-light); color: var(--orange); }
+
+  .card-body { padding: 1rem 1.1rem 1.1rem; }
+  .card-name { font-weight: 600; font-size: 0.92rem; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .card-desc { font-size: 0.78rem; color: var(--text-mid); font-weight: 300; line-height: 1.5; margin-bottom: 0.8rem; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--magenta); }
+  .price-sub { font-size: 0.7rem; color: var(--text-light); font-family: 'Poppins', sans-serif; font-weight: 400; }
+  .badge { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: var(--magenta-light); color: var(--magenta-dark); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+
+  .section-divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); margin: 0.5rem 2rem; }
+
+  .addons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .addon-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; display: flex; align-items: center; gap: 12px; }
+  .addon-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .addon-name { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+  .addon-price { font-size: 0.8rem; color: var(--magenta); font-weight: 600; }
+
+  .note-box {
+    background: var(--gold-light);
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem;
+    color: #5D4037;
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .note-box span { font-size: 1.1rem; flex-shrink: 0; }
+
+  .contact-section {
+    background: linear-gradient(135deg, #880E4F, #6A1B9A);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff; margin-bottom: 0.4rem; }
+  .contact-section p { color: rgba(255,255,255,0.75); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .contact-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .contact-btn:hover { transform: scale(1.05); opacity: 0.92; }
+  .btn-call { background: #fff; color: var(--magenta-dark); }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn-icon { font-size: 1.2rem; }
+
+  .footer { background: var(--text-dark); color: rgba(255,255,255,0.5); text-align: center; padding: 1.2rem; font-size: 0.75rem; }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">✦ Est. Tailoring Boutique ✦</div>
+  <h1>Sasi <span>Designer</span> Studio</h1>
+  <div class="hero-divider">
+    <span></span>
+    <i>✿</i>
+    <span></span>
+  </div>
+  <p>Blouse Stitching · Nighty Stitching · Custom Designs</p>
+</div>
+
+<nav class="nav-pills">
+  <a class="pill active" href="#blouse">Blouse Stitching</a>
+  <a class="pill" href="#nighty">Nighty Stitching</a>
+  <a class="pill" href="#designs">Design Add-ons</a>
+  <a class="pill" href="#contact">Contact Us</a>
+</nav>
+
+<section class="section" id="blouse">
+  <div class="section-header">
+    <div class="section-tag tag-magenta">🌸 Blouse Collection</div>
+    <h2>Blouse Stitching</h2>
+    <p>Perfectly fitted blouses crafted with care and elegance</p>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-image bg-magenta-soft"><div class="pattern"></div>🥻</div>
+      <div class="card-body">
+        <div class="card-name">Plain Blouse</div>
+        <div class="card-desc">Simple, clean-cut blouse with neat finishing. Perfect for everyday sarees.</div>
+        <div class="card-footer">
+          <div><div class="price">₹180</div><div class="price-sub">per piece</div></div>
+          <div class="badge">Basic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-teal-soft"><div class="pattern"></div>👘</div>
+      <div class="card-body">
+        <div class="card-name">Princess Cut Blouse</div>
+        <div class="card-desc">Elegant vertical seaming for a flattering, figure-hugging silhouette.</div>
+        <div class="card-footer">
+          <div><div class="price">₹250</div><div class="price-sub">per piece</div></div>
+          <div class="badge badge-teal">Popular</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-purple-soft"><div class="pattern"></div>🎀</div>
+      <div class="card-body">
+        <div class="card-name">Designer Neck Blouse</div>
+        <div class="card-desc">Stylish neck patterns — boat neck, sweetheart, keyhole & more.</div>
+        <div class="card-footer">
+          <div><div class="price">₹300</div><div class="price-sub">per piece</div></div>
+          <div class="badge badge-purple">Trending</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-gold-soft"><div class="pattern"></div>✨</div>
+      <div class="card-body">
+        <div class="card-name">Bridal / Heavy Work Blouse</div>
+        <div class="card-desc">Elaborate stitching with embroidery, patchwork & zari detailing for special occasions.</div>
+        <div class="card-footer">
+          <div><div class="price">₹500+</div><div class="price-sub">based on work</div></div>
+          <div class="badge" style="background:#FFF8E1;color:#E65100;">Premium</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-orange-soft"><div class="pattern"></div>🧵</div>
+      <div class="card-body">
+        <div class="card-name">Padded Blouse</div>
+        <div class="card-desc">Includes inner padding for better shape and comfort throughout the day.</div>
+        <div class="card-footer">
+          <div><div class="price">₹220</div><div class="price-sub">per piece</div></div>
+          <div class="badge" style="background:#FBE9E7;color:#E65100;">Add-on</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-magenta-soft"><div class="pattern"></div>🪡</div>
+      <div class="card-body">
+        <div class="card-name">Sleeve Variation Blouse</div>
+        <div class="card-desc">Cap sleeves, full sleeves, bell sleeves, or sleeveless — your choice.</div>
+        <div class="card-footer">
+          <div><div class="price">₹200–₹350</div><div class="price-sub">by sleeve type</div></div>
+          <div class="badge">Customizable</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="nighty">
+  <div class="section-header">
+    <div class="section-tag tag-teal">🌙 Nighty Collection</div>
+    <h2>Nighty Stitching</h2>
+    <p>Comfortable and beautifully stitched nightwear for every taste</p>
+  </div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-image bg-teal-soft"><div class="pattern"></div>🌙</div>
+      <div class="card-body">
+        <div class="card-name">Plain Nighty</div>
+        <div class="card-desc">Simple, airy full-length nighty for everyday comfortable sleep.</div>
+        <div class="card-footer">
+          <div><div class="price">₹220</div><div class="price-sub">per piece</div></div>
+          <div class="badge badge-teal">Basic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-magenta-soft"><div class="pattern"></div>🌸</div>
+      <div class="card-body">
+        <div class="card-name">Maxi Nighty with Frill</div>
+        <div class="card-desc">Elegant floor-length nighty with layered frill detailing at hem and neck.</div>
+        <div class="card-footer">
+          <div><div class="price">₹300</div><div class="price-sub">per piece</div></div>
+          <div class="badge">Popular</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-purple-soft"><div class="pattern"></div>💜</div>
+      <div class="card-body">
+        <div class="card-name">Nighty with Pockets</div>
+        <div class="card-desc">Practical and stylish — side pockets with flowing comfort-fit design.</div>
+        <div class="card-footer">
+          <div><div class="price">₹260</div><div class="price-sub">per piece</div></div>
+          <div class="badge badge-purple">Practical</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-gold-soft"><div class="pattern"></div>🌟</div>
+      <div class="card-body">
+        <div class="card-name">Printed Designer Nighty</div>
+        <div class="card-desc">Made from customer fabric with decorative yoke, buttons & lace trim.</div>
+        <div class="card-footer">
+          <div><div class="price">₹350</div><div class="price-sub">per piece</div></div>
+          <div class="badge" style="background:#FFF8E1;color:#E65100;">Designer</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-orange-soft"><div class="pattern"></div>👗</div>
+      <div class="card-body">
+        <div class="card-name">Half-Sleeve Nighty</div>
+        <div class="card-desc">Classic half-sleeve style with collar or round neck — timeless comfort.</div>
+        <div class="card-footer">
+          <div><div class="price">₹240</div><div class="price-sub">per piece</div></div>
+          <div class="badge" style="background:#FBE9E7;color:#E65100;">Classic</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image bg-teal-soft"><div class="pattern"></div>🌿</div>
+      <div class="card-body">
+        <div class="card-name">Kids Nighty</div>
+        <div class="card-desc">Soft, comfortable nightwear stitched for children with fun prints & easy fit.</div>
+        <div class="card-footer">
+          <div><div class="price">₹180</div><div class="price-sub">per piece</div></div>
+          <div class="badge badge-teal">Kids</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="designs">
+  <div class="section-header">
+    <div class="section-tag tag-purple">✦ Design Add-ons</div>
+    <h2>Design Options</h2>
+    <p>Enhance any blouse or nighty with these special design elements</p>
+  </div>
+  <div class="addons-grid">
+    <div class="addon-card"><div class="addon-icon bg-magenta-soft">🧶</div><div><div class="addon-name">Lace Border</div><div class="addon-price">+₹50</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-teal-soft">🪡</div><div><div class="addon-name">Piping Work</div><div class="addon-price">+₹60</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-purple-soft">💎</div><div><div class="addon-name">Stone / Bead Work</div><div class="addon-price">+₹100</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-gold-soft">🌺</div><div><div class="addon-name">Mirror Work</div><div class="addon-price">+₹80</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-orange-soft">🎨</div><div><div class="addon-name">Hand Embroidery</div><div class="addon-price">+₹150</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-magenta-soft">🎀</div><div><div class="addon-name">Frill / Ruffle Trim</div><div class="addon-price">+₹70</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-teal-soft">🧷</div><div><div class="addon-name">Patch Work</div><div class="addon-price">+₹90</div></div></div>
+    <div class="addon-card"><div class="addon-icon bg-purple-soft">✨</div><div><div class="addon-name">Zari / Thread Work</div><div class="addon-price">+₹120</div></div></div>
+  </div>
+  <div class="note-box">
+    <span>📌</span>
+    <div>All prices listed are starting rates. Final price may vary based on fabric type, design complexity, and customer requirements. Please contact us for a custom quote.</div>
+  </div>
+</section>
+
+<div id="contact" class="contact-section">
+  <h2>Let's Stitch Your Dream</h2>
+  <p>Call or WhatsApp us to book your order or get a custom quote</p>
+  <div class="contact-buttons">
+    <a class="contact-btn btn-call" href="tel:+919487968391">
+      <span class="btn-icon">📞</span> +91 94879 68391
+    </a>
+    <a class="contact-btn btn-whatsapp" href="https://wa.me/919487968391">
+      <span class="btn-icon">💬</span> Chat on WhatsApp
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Sasi Designer Studio</strong> &nbsp;·&nbsp; Blouse & Nighty Stitching Specialists &nbsp;·&nbsp; ✦ Quality you can feel
+</div>
+
+<script>
+  const pills = document.querySelectorAll('.pill');
+  const sections = ['blouse','nighty','designs','contact'];
+  window.addEventListener('scroll', () => {
+    let current = 'blouse';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    pills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
